@@ -1,0 +1,46 @@
+<div class="top-bar">
+  <div class="container">
+    <span><i class="fas fa-phone"></i> Call: +91 84604 83295</span>
+    <span><i class="fas fa-clock"></i> 9:30 AM - 1:00 PM, 4:30 PM - 8:00 PM</span>
+    <span><i class="fas fa-envelope"></i> bhavnacare9@gmail.com</span>
+  </div>
+</div>
+
+<nav class="navbar" [class.scrolled]="hasScrolled">
+  <div class="container">
+    <a routerLink="/home" class="logo">
+      <img src="assets/bhavna-logo-cropped.jpeg" alt="Bhavna Dental Care logo">
+    </a>
+
+    <ul class="nav-links" [class.open]="isMobileMenuOpen">
+      <li><a routerLink="/home" routerLinkActive="active" (click)="closeMobileMenu()">Home</a></li>
+      <li><a routerLink="/about" routerLinkActive="active" (click)="closeMobileMenu()">About Us</a></li>
+      <li class="dropdown">
+        <a routerLink="/services" routerLinkActive="active">Services <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a routerLink="/services/general-dentistry" (click)="closeMobileMenu()">General Dentistry</a></li>
+          <li><a routerLink="/services/cosmetic-dentistry" (click)="closeMobileMenu()">Cosmetic Dentistry</a></li>
+          <li><a routerLink="/services/restorative-dentistry" (click)="closeMobileMenu()">Restorative Dentistry</a></li>
+          <li><a routerLink="/services/dental-implants" (click)="closeMobileMenu()">Dental Implants</a></li>
+          <li><a routerLink="/services/orthodontics" (click)="closeMobileMenu()">Orthodontics</a></li>
+          <li><a routerLink="/services/pediatric-dentistry" (click)="closeMobileMenu()">Pediatric Dentistry</a></li>
+        </ul>
+      </li>
+      <li><a routerLink="/doctors" routerLinkActive="active" (click)="closeMobileMenu()">About Doctor</a></li>
+      <li><a routerLink="/gallery" routerLinkActive="active" (click)="closeMobileMenu()">Gallery</a></li>
+      <li><a routerLink="/blog" routerLinkActive="active" (click)="closeMobileMenu()">Blog</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active" (click)="closeMobileMenu()">Contact Us</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a routerLink="/appointment" class="btn-primary">
+        <i class="fas fa-calendar-check"></i> Book Appointment
+      </a>
+      <button class="hamburger" type="button" aria-label="Toggle menu" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="overlay" [class.open]="isMobileMenuOpen" (click)="closeMobileMenu()"></div>
+  </div>
+</nav>
